@@ -31,3 +31,5 @@ nav {width:100%;justify-content:space-between;font-size:14px;gap:4px}
 time {display:block;float:none}
 img {margin-bottom:16px}
 }
+.papers {list-style:none;padding:0}
+.papers li {display:flex;gap:12px;margin:18px 0}
