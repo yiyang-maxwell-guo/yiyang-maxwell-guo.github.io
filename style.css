@@ -38,3 +38,5 @@ figure {margin:0;text-align:center;color:#52667b;font-size:14px}
 .gallery img,.plan {display:block;height:210px;object-fit:contain;background:#f0f5fa;margin:0 0 7px;border-radius:8px}
 .plan {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#185893;font-weight:600}
 .plan span {background:white;padding:6px 12px;border-radius:6px}
+.traversal {max-width:520px;margin:18px auto 32px}
+.traversal img {display:block;margin-bottom:6px}
