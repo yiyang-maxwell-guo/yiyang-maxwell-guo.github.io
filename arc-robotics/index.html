@@ -4,56 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NYU ARC Robotics | Yiyang (Maxwell) Guo</title>
-<meta name="theme-color" content="#ad302b">
-<link rel="stylesheet" href="../project.css">
+<meta name="theme-color" content="#fff5df">
+<link rel="stylesheet" href="../project.css?v=2">
 </head>
 <body class="arc">
 <header>
 <a href="../#research">← Yiyang (Maxwell) Guo</a>
-<h1>Autonomous Buzzwire Traversal</h1>
-<p>NYU ARC Robotics · Team Ultraviolet</p>
-<a class="repo" href="https://github.com/yiyang-maxwell-guo/6dof-mobile-arm-sim">View code on GitHub ↗</a>
+<h1>Guiding a ring along a curved rod</h1>
+<p>NYU ARC Robotics</p>
+<p class="intro">A robot arm has to move a ring from one end of a bent rod to the other without touching the rod. A camera on the arm maps the bends and helps keep the ring centered as it moves.</p>
+<form action="https://github.com/yiyang-maxwell-guo/6dof-mobile-arm-sim" method="get">
+<button class="repo" type="submit">View code on GitHub ↗</button>
+</form>
 </header>
 <main>
 <figure class="hero">
 <img src="traversal.gif" width="750" height="512" alt="Depth and RGB tracking on the left and the simulated arm following the original rod on the right">
 </figure>
 <section>
-<h2>Engineer in Gazebo</h2>
-<p>The pilot drives Engineer to the rod. From there, the six-joint arm has to carry a ring along the rod without touching it. I built a Gazebo simulation to test the entire maneuver before the physical robot was ready.</p>
+<h2>The robot and its surroundings</h2>
+<p>I built a virtual test area in Gazebo, a robot simulator. An operator drives the mobile base up to the rod. The six-joint arm then takes over. Its wrist camera measures distance to the rod, while a laser scanner on the base measures distances to nearby objects.</p>
 <div class="pair">
-<figure><div class="annotated"><img src="engineer.png" alt="Engineer arm with a wrist-mounted RealSense D405 and chassis-mounted RPLIDAR"><span style="left:30%;top:43%;width:12%"><b>RealSense D405</b></span><span style="left:52%;top:62%;width:19%"><b>RPLIDAR</b></span></div><figcaption>Simulated Engineer robot</figcaption></figure>
-<figure><div class="annotated"><img src="field.png" alt="Competition field with the pipe, cube and donut and rod fixture"><span style="left:11%;top:27%;width:10%"><b>Pipe</b></span><span style="left:60%;top:9%;width:7%"><b>Cube</b></span><span style="left:55%;top:36%;width:14%"><b>Donut &amp; Rod</b></span></div><figcaption>Simulated competition field</figcaption></figure>
+<figure><div class="annotated"><img src="engineer.png" alt="Robot arm with a wrist-mounted RealSense D405 and chassis-mounted RPLIDAR"><span style="left:30%;top:43%;width:12%"><b>RealSense D405</b></span><span style="left:52%;top:62%;width:19%"><b>RPLIDAR</b></span></div><figcaption>Mobile base and six-joint arm</figcaption></figure>
+<figure><div class="annotated"><img src="field.png" alt="Simulated workspace with the ring and rod beside a pipe and a cube"><span style="left:11%;top:27%;width:10%"><b>Pipe</b></span><span style="left:60%;top:9%;width:7%"><b>Cube</b></span><span style="left:55%;top:36%;width:14%"><b>Ring and rod</b></span></div><figcaption>Simulated workspace</figcaption></figure>
 </div>
 </section>
 <section>
-<h2>From camera scan to arm motion</h2>
-<h3>Control the arm</h3>
-<p>In Gazebo, an emulator takes the place of the robot’s Type-C control board. The ROS 2 controller sends joint commands and reads feedback through the same packet interface it uses with the board.</p>
+<h2>How the arm moves</h2>
+<p>The control software sends a target angle to each joint and reads back the joint’s position. I built a virtual version of the robot’s control board so I could test those commands in Gazebo before the physical arm was ready.</p>
 </section>
 <section>
-<h3>Reconstruct the rod</h3>
-<p>Before picking up the ring, the arm scans the rod with its wrist-mounted RealSense D405. The perception pipeline isolates the rod from the background and smooths its estimated centerline. This gives the planner a 3D path for the center of the ring.</p>
+<h2>Mapping the bends</h2>
+<p>Before picking up the ring, the arm scans the rod with its wrist camera. The software separates the rod from the background and traces a smooth line through its center. That line gives the ring a path to follow in three dimensions.</p>
 <div class="pair">
 <figure><img src="scan.png" alt="Colored depth points along the rod in front of the robot"><figcaption>Wrist camera scan</figcaption></figure>
 <figure><img src="centerline.png" alt="Isolated curved rod against a dark background"><figcaption>Reconstructed rod</figcaption></figure>
 </div>
-<h3>Plan the traversal</h3>
-<p>The ring needs to turn as the rod bends. The planner uses the local direction of the centerline to orient the ring at each waypoint. MoveIt 2 checks whether the arm can move between poses without colliding with its surroundings.</p>
+<h3>Turning the ring through each bend</h3>
+<p>Keeping the ring centered is only half the task. If the ring tilts too far, its edge can touch the rod. The planner turns the ring so its opening faces along the rod at each bend. MoveIt 2 checks that the arm can reach each position without hitting nearby objects.</p>
 </section>
 <section>
 <div class="step">
 <video autoplay muted loop playsinline src="tracking.mp4" aria-label="Depth and color views of the rod passing through the ring"></video>
-<div><h3>Correct drift during motion</h3>
-<p>A bump under the chassis can shift the ring toward the rod. The controller uses wrist depth measurements to check clearance and falls back to RGB tracking when depth is unreliable. If both views fail, it continues along the reconstructed centerline.</p></div>
+<div><h2>Keeping the ring centered</h2>
+<p>A bump under the wheels can push the ring toward the rod. The arm checks the gap using the wrist camera’s depth readings. If those readings become unreliable, it tracks the rod in the color image. If both views fail, the arm follows the path it mapped earlier.</p>
+</div>
 </div>
 </section>
 <section>
-<h2>Traversal across three rod shapes</h2>
+<h2>The arm in motion on three different rods</h2>
 <div class="runs">
-<figure><video autoplay muted loop playsinline src="original.mp4" aria-label="Original rod traversal"></video><figcaption>Original rod</figcaption></figure>
-<figure><video autoplay muted loop playsinline src="complex.mp4" aria-label="More complex rod traversal"></video><figcaption>More complex rod</figcaption></figure>
-<figure><video autoplay muted loop playsinline src="nonplanar.mp4" aria-label="Non-planar rod traversal"></video><figcaption>Non-planar rod</figcaption></figure>
+<figure><video autoplay muted loop playsinline src="original.mp4" aria-label="Original rod demonstration"></video><figcaption>Original rod</figcaption></figure>
+<figure><video autoplay muted loop playsinline src="complex.mp4" aria-label="More complex rod demonstration"></video><figcaption>More complex rod</figcaption></figure>
+<figure><video autoplay muted loop playsinline src="nonplanar.mp4" aria-label="Rod bending in three dimensions traversal"></video><figcaption>Rod bending in three dimensions</figcaption></figure>
 </div>
 </section>
 </main>
