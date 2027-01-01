@@ -15,6 +15,8 @@ section > p,section > h3 {max-width:740px}
 section > :last-child {margin-bottom:0}
 a {font-size:16px;text-decoration:none}
 a:hover {text-decoration:underline}
+.repo {display:inline-block;margin-top:18px;padding:10px 22px;border-radius:32px;background:#302923;color:white}
+.repo:hover,.repo:focus-visible {background:#604735;text-decoration:none}
 h1,h2,h3 {line-height:1.15;letter-spacing:-.035em}
 h1 {font-size:clamp(36px,5vw,62px);margin:26px auto 12px;text-wrap:balance}
 header p {font-size:clamp(18px,2vw,23px);margin:0}
