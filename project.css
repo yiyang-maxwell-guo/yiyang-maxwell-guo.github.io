@@ -1,8 +1,7 @@
 * {box-sizing:border-box}
 body {margin:0;font:18px/1.6 system-ui,sans-serif;color:#30241d}
 .arc {background:#fff5df}
-.arc section:nth-of-type(odd) {background:#543729;color:#fff5df}
-.arc section:nth-of-type(odd) figcaption {color:inherit}
+.arc section:nth-of-type(odd) {background:#f1e2cc}
 a,h2,h3,header p {color:var(--accent, currentColor)}
 header,section {padding-inline:5%}
 section > * {max-width:980px;margin-inline:auto}
