@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ad302b">
 <link rel="stylesheet" href="../project.css">
 </head>
-<body style="--accent:#ad302b">
+<body class="arc">
 <header>
 <a href="../#research">← Yiyang (Maxwell) Guo</a>
 <h1>Autonomous Buzzwire Traversal</h1>
@@ -16,7 +16,6 @@
 <main>
 <figure class="hero">
 <img src="traversal.gif" width="750" height="512" alt="Depth and RGB tracking on the left and the simulated arm following the original rod on the right">
-<figcaption><span>Depth and RGB drift correction</span><span>Original rod</span></figcaption>
 </figure>
 <section>
 <h2>Engineer in Gazebo</h2>
@@ -28,19 +27,20 @@
 </section>
 <section>
 <h2>From camera scan to arm motion</h2>
-<div class="step">
-<video autoplay muted loop playsinline src="control.mp4" aria-label="Simulated arm responding to motion commands"></video>
-<div><h3>Control the arm</h3>
-<p>In Gazebo, an emulator takes the place of the robot’s Type-C control board. The ROS 2 controller sends joint commands and reads feedback through the same packet interface it uses with the board.</p></div>
-</div>
+<h3>Control the arm</h3>
+<p>In Gazebo, an emulator takes the place of the robot’s Type-C control board. The ROS 2 controller sends joint commands and reads feedback through the same packet interface it uses with the board.</p>
+</section>
+<section>
+<h3>Reconstruct the rod</h3>
+<p>Before picking up the ring, the arm scans the rod with its wrist-mounted RealSense D405. The perception pipeline isolates the rod from the background and smooths its estimated centerline. This gives the planner a 3D path for the center of the ring.</p>
 <div class="pair">
 <figure><img src="scan.png" alt="Colored depth points along the rod in front of the robot"><figcaption>Wrist camera scan</figcaption></figure>
 <figure><img src="centerline.png" alt="Isolated curved rod against a dark background"><figcaption>Reconstructed rod</figcaption></figure>
 </div>
-<h3>Reconstruct the rod</h3>
-<p>Before picking up the ring, the arm scans the rod with its wrist-mounted RealSense D405. The perception pipeline isolates the rod from the background and smooths its estimated centerline. This gives the planner a 3D path for the center of the ring.</p>
 <h3>Plan the traversal</h3>
 <p>The ring needs to turn as the rod bends. The planner uses the local direction of the centerline to orient the ring at each waypoint. MoveIt 2 checks whether the arm can move between poses without colliding with its surroundings.</p>
+</section>
+<section>
 <div class="step">
 <video autoplay muted loop playsinline src="tracking.mp4" aria-label="Depth and color views of the rod passing through the ring"></video>
 <div><h3>Correct drift during motion</h3>
