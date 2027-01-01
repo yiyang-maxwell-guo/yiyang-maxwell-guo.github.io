@@ -52,6 +52,7 @@ p {margin:0 auto 22px}
 .wireless .back {background:#ede3fa;border-color:#c5b1dd;color:#392350}
 .wireless .back:hover,.wireless .back:focus-visible {background:#543876;color:white}
 .wireless .hero {max-width:880px}
+.wireless section > figure {margin-inline:auto}
 .comparison {display:grid;grid-template-columns:45% 55%;background:white;border-radius:12px;overflow:hidden}
 .comparison img {border-radius:0}
 .rays,.angles {position:relative;overflow:hidden}
