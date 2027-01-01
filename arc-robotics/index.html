@@ -4,6 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NYU ARC Robotics | Yiyang (Maxwell) Guo</title>
+<meta name="theme-color" content="#ad302b">
+<link rel="stylesheet" href="../project.css">
 </head>
-<body></body>
+<body style="--accent:#ad302b">
+<header>
+<a href="../#research">← Yiyang (Maxwell) Guo</a>
+<h1>Autonomous Buzzwire Traversal</h1>
+<p>NYU ARC Robotics · Team Ultraviolet</p>
+</header>
+<main>
+<figure class="hero">
+<img src="traversal.gif" width="750" height="512" alt="Depth and RGB tracking on the left and the simulated arm following the original rod on the right">
+<figcaption><span>Depth and RGB drift correction</span><span>Original rod</span></figcaption>
+</figure>
+<section>
+<h2>Engineer in Gazebo</h2>
+<p>The pilot drives Engineer to the rod. From there, the six-joint arm has to carry a ring along the rod without touching it. I built a Gazebo simulation to test the entire maneuver before the physical robot was ready.</p>
+<div class="pair">
+<figure><div class="annotated"><img src="engineer.png" alt="Engineer arm with a wrist-mounted RealSense D405 and chassis-mounted RPLIDAR"><span style="left:30%;top:43%;width:12%"><b>RealSense D405</b></span><span style="left:52%;top:62%;width:19%"><b>RPLIDAR</b></span></div><figcaption>Simulated Engineer robot</figcaption></figure>
+<figure><div class="annotated"><img src="field.png" alt="Competition field with the pipe, cube and donut and rod fixture"><span style="left:11%;top:27%;width:10%"><b>Pipe</b></span><span style="left:60%;top:9%;width:7%"><b>Cube</b></span><span style="left:55%;top:36%;width:14%"><b>Donut &amp; Rod</b></span></div><figcaption>Simulated competition field</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>From camera scan to arm motion</h2>
+<div class="step">
+<video autoplay muted loop playsinline src="control.mp4" aria-label="Simulated arm responding to motion commands"></video>
+<div><h3>Control the arm</h3>
+<p>In Gazebo, an emulator takes the place of the robot’s Type-C control board. The ROS 2 controller sends joint commands and reads feedback through the same packet interface it uses with the board.</p></div>
+</div>
+<div class="pair">
+<figure><img src="scan.png" alt="Colored depth points along the rod in front of the robot"><figcaption>Wrist camera scan</figcaption></figure>
+<figure><img src="centerline.png" alt="Isolated curved rod against a dark background"><figcaption>Reconstructed rod</figcaption></figure>
+</div>
+<h3>Reconstruct the rod</h3>
+<p>Before picking up the ring, the arm scans the rod with its wrist-mounted RealSense D405. The perception pipeline isolates the rod from the background and smooths its estimated centerline. This gives the planner a 3D path for the center of the ring.</p>
+<h3>Plan the traversal</h3>
+<p>The ring needs to turn as the rod bends. The planner uses the local direction of the centerline to orient the ring at each waypoint. MoveIt 2 checks whether the arm can move between poses without colliding with its surroundings.</p>
+<div class="step">
+<video autoplay muted loop playsinline src="tracking.mp4" aria-label="Depth and color views of the rod passing through the ring"></video>
+<div><h3>Correct drift during motion</h3>
+<p>A bump under the chassis can shift the ring toward the rod. The controller uses wrist depth measurements to check clearance and falls back to RGB tracking when depth is unreliable. If both views fail, it continues along the reconstructed centerline.</p></div>
+</div>
+</section>
+<section>
+<h2>Traversal across three rod shapes</h2>
+<div class="runs">
+<figure><video autoplay muted loop playsinline src="original.mp4" aria-label="Original rod traversal"></video><figcaption>Original rod</figcaption></figure>
+<figure><video autoplay muted loop playsinline src="complex.mp4" aria-label="More complex rod traversal"></video><figcaption>More complex rod</figcaption></figure>
+<figure><video autoplay muted loop playsinline src="nonplanar.mp4" aria-label="Non-planar rod traversal"></video><figcaption>Non-planar rod</figcaption></figure>
+</div>
+</section>
+</main>
+</body>
 </html>
