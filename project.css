@@ -9,6 +9,9 @@ section > p,section > h3 {max-width:740px}
 section > :last-child {margin-bottom:0}
 a {font-size:16px;text-decoration:none}
 a:hover {text-decoration:underline}
+.back {display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid #b89c7a;border-radius:30px;background:#f1e2cc;color:#493021;font-size:18px;font-weight:600}
+.back span {font-size:26px;line-height:1}
+.back:hover,.back:focus-visible {background:#543729;color:white;text-decoration:none}
 .intro {max-width:680px;margin:16px auto 22px;font-size:1em}
 .repo {font:600 16px/1.4 system-ui,sans-serif;cursor:pointer;padding:13px 24px;border:1px solid #372117;border-radius:10px;background:#543729;color:white;box-shadow:0 4px 0 #321e14}
 .repo:hover {background:#714b35}

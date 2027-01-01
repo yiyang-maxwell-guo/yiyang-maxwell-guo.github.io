@@ -6,11 +6,11 @@
 <link rel="icon" type="image/svg+xml" href="../clover.svg">
 <title>NYU ARC Robotics | Yiyang (Maxwell) Guo</title>
 <meta name="theme-color" content="#fff5df">
-<link rel="stylesheet" href="../project.css?v=3">
+<link rel="stylesheet" href="../project.css?v=4">
 </head>
 <body class="arc">
 <header>
-<a href="../#research">← Yiyang (Maxwell) Guo</a>
+<a class="back" href="../#research"><span aria-hidden="true">←</span> Yiyang (Maxwell) Guo</a>
 <h1>Guiding a ring along a curved rod</h1>
 <p>NYU ARC Robotics</p>
 <p class="intro">A robot arm has to move a ring from one end of a bent rod to the other without touching the rod. A camera on the arm maps the bends and helps keep the ring centered as it moves.</p>
@@ -31,7 +31,6 @@
 </div>
 </section>
 <section>
-<h2>How the arm moves</h2>
 <p>The control software sends a target angle to each joint and reads back the joint’s position. I built a virtual version of the robot’s control board so I could test those commands in Gazebo before the physical arm was ready.</p>
 </section>
 <section>
