@@ -5,8 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="../clover.svg">
 <title>NYU WIRELESS | Yiyang (Maxwell) Guo</title>
-<meta name="theme-color" content="#185baf">
-<link rel="stylesheet" href="../project.css">
+<meta name="theme-color" content="#faf7ff">
+<link rel="stylesheet" href="../project.css?v=5">
 </head>
-<body style="--accent:#185baf"></body>
+<body class="wireless">
+<header>
+<a class="back" href="../#research"><span aria-hidden="true">←</span> Yiyang (Maxwell) Guo</a>
+<h1>Tracing radio signals from transmitter to receiver</h1>
+<p>NYU WIRELESS · 2026 NSF REU</p>
+<p class="intro">A receiver can hear the same transmission several times as radio waves bounce off walls and buildings. I study how to tell those paths apart and check whether a 3D simulation predicts where each signal came from.</p>
+</header>
+<main>
+<figure class="hero">
+<div class="comparison">
+<div class="rays"><img src="../paths.jpg" alt="Simulated radio paths and their predicted angles, delays and powers"></div>
+<div class="plots">
+<img src="denoised.png" alt="Denoised 3.7 GHz power-delay profile for TX1 and RX2">
+<div class="angles"><img src="../paths.jpg" alt="Arrival angles for the 16.95 GHz TX4 and RX1 ray-tracing comparison"></div>
+</div>
+</div>
+<figcaption>Ray-tracing validation at 16.95 GHz, with a separate 3.7 GHz delay profile at upper right.</figcaption>
+</figure>
+<section>
+<h2>Measuring the radio channel</h2>
+<p>Our team sent short pulses at 3.7 GHz and recorded how much power reached the receiver as we turned the antennas. We repeated the measurements in offices, a factory and city streets. Each location gave us a different mix of direct and reflected signals.</p>
+<figure><a href="campaign.png"><img src="campaign.png" alt="NYU WIRELESS 3.7 GHz measurement poster showing the channel sounder, measurement locations and channel models"></a>
+<figcaption><a href="campaign.png">Open the full-size measurement poster ↗</a></figcaption></figure>
+</section>
+<section>
+<h2>Separating echoes from noise</h2>
+<p>A power-delay profile (PDP) shows how much signal arrived at each delay. In the first plot, scattered spikes stretch across almost the entire recording. After adjusting the noise threshold and limiting the time window, the main cluster of arrivals near 1,000 nanoseconds stands out.</p>
+<div class="pair">
+<figure><img src="baseline.png" alt="TX1 RX2 profile with scattered peaks across 4,000 nanoseconds"><figcaption>Original 5 dB noise threshold</figcaption></figure>
+<figure><img src="denoised.png" alt="The same measurement after filtering, with power concentrated near 1,000 nanoseconds"><figcaption>Adjusted threshold and delay window</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>How antenna direction changes the measurement</h2>
+<p>A single reflection can appear in several scans because the antenna picks up signals from a range of directions. To interpret those scans, we need to know how sensitive the antenna is at each angle.</p>
+<figure class="pattern"><img src="pattern.png" alt="Three-dimensional antenna gain pattern at 3.7 GHz with a broad red main lobe and smaller blue side lobes"><figcaption>3.7 GHz antenna gain. The red region shows the direction of greatest sensitivity.</figcaption></figure>
+<p>We combined horizontal sweeps at different elevations into a 3D antenna pattern. With that pattern, we can predict how a signal from one direction should appear as we rotate the antenna.</p>
+</section>
+<section>
+<h2>ADME: identifying individual paths</h2>
+<p>Two reflections can reach the receiver at nearly the same time. To tell them apart, my ADME code compares when the signal arrived with how its power changed as both antennas turned.</p>
+<h3>Match arrivals across scans</h3>
+<p>For each pair of transmitter and receiver elevations, the algorithm adds the power across pointing directions to find prominent delays. It then matches each delay to peaks in the individual scans, keeping the antenna angles associated with each peak.</p>
+<h3>Estimate direction and power</h3>
+<p>The algorithm fits the calibrated antenna pattern to those measurements. It estimates where each signal left the transmitter, where it arrived at the receiver and how much power it carried after accounting for the antennas’ gain.</p>
+<h3>Check the estimates against the 3D model</h3>
+<p>I compared the estimated paths with rays simulated in NVIDIA Sionna RT across 152 location–frequency pairs. The example below shows why I checked each direction separately. The simulation predicts two of the three marked arrivals, but misses the one labeled 3.</p>
+<figure><a href="../paths.jpg"><img src="../paths.jpg" alt="TX4 to RX1 at 16.95 GHz. Two marked arrivals have simulated matches and a third has none."></a>
+<figcaption>Measured and simulated arrival directions at 16.95 GHz · TX4 to RX1</figcaption></figure>
+</section>
+</main>
+</body>
 </html>

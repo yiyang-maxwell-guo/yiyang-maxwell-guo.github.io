@@ -45,3 +45,20 @@ p {margin:0 auto 22px}
 .annotated img {height:auto}
 .annotated span {position:absolute;aspect-ratio:1;border:2px solid #ffef75;border-radius:50%;color:white;font-size:12px;white-space:nowrap}
 .annotated b {position:absolute;left:50%;top:100%;transform:translateX(-50%);background:#161616db;padding:1px 4px;border-radius:3px;font-weight:500}
+
+.wireless {background:#faf7ff;color:#30273f}
+.wireless section:nth-of-type(odd) {background:#eee7f7}
+.wireless a {color:#59368a}
+.wireless .back {background:#ede3fa;border-color:#c5b1dd;color:#392350}
+.wireless .back:hover,.wireless .back:focus-visible {background:#543876;color:white}
+.wireless .hero {max-width:880px}
+.comparison {display:grid;grid-template-columns:45% 55%;background:white;border-radius:12px;overflow:hidden}
+.comparison img {border-radius:0}
+.rays,.angles {position:relative;overflow:hidden}
+.comparison {aspect-ratio:1.44;grid-template-rows:100%}
+.rays img,.angles img {position:absolute;inset:0 auto auto 0}
+.rays img {width:291%;transform:translate(-14.1%,-1.1%)}
+.plots {display:grid;grid-template-rows:56% 44%;min-height:0}
+.plots > img {height:100%;object-fit:contain;min-height:0}
+.angles img {width:241%;transform:translate(-48.7%,-56%)}
+.pattern {max-width:620px;margin:28px auto}
