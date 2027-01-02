@@ -2,11 +2,12 @@
 .ai4ce section:nth-of-type(odd) {background:#e4f0e2}
 .ai4ce .back {background:#e4f0e2;border-color:#9dbcaa;color:#194b37}
 .ai4ce .back:hover,.ai4ce .back:focus-visible {background:#20563e;color:white}
-.ai4ce header p {text-align:center}
+.ai4ce header {width:90%;max-width:900px;margin-inline:auto;padding-inline:0;padding-bottom:32px}
+.ai4ce header p {text-align:left}
 .ai4ce header p,.ai4ce figcaption {color:#275b42}
 .ai4ce h1 {max-width:940px}
 .ai4ce .hero {max-width:900px}
-.ai4ce .repo {display:block;width:fit-content;margin:18px auto 0;background:#20563e;border-color:#123b29;box-shadow:0 4px 0 #123b29}
+.ai4ce .repo {display:block;width:fit-content;margin:18px 0 0;background:#20563e;border-color:#123b29;box-shadow:0 4px 0 #123b29}
 .ai4ce .repo:hover,.ai4ce .repo:focus-visible {background:#306e51;text-decoration:none}
 .hero figcaption {display:grid;grid-template-columns:repeat(3,1fr);font-size:clamp(13px,2vw,18px)}
 .ai4ce .pair {max-width:740px;grid-template-columns:repeat(2,minmax(0,1fr))}
