@@ -4,9 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="../clover.svg">
-<title>NYU AI4CE Lab | Yiyang (Maxwell) Guo</title>
-<meta name="theme-color" content="#167049">
+<title>Intention-aware autonomy | NYU AI4CE | Yiyang (Maxwell) Guo</title>
+<meta name="theme-color" content="#f5faf3">
 <link rel="stylesheet" href="../project.css">
+<link rel="stylesheet" href="tasks.css">
 </head>
-<body style="--accent:#167049"></body>
+<body class="ai4ce">
+<header>
+<a class="back" href="../#research"><span aria-hidden="true">←</span> Yiyang (Maxwell) Guo</a>
+<h1>Can a robot learn what I mean by “clean up”?</h1>
+<p>Intention-aware autonomy · NYU AI4CE</p>
+</header>
+<main>
+<figure class="hero">
+<img src="tasks.gif" width="900" height="534" alt="Three simultaneous demonstrations of a robot stacking a cube, sweeping litter and dropping a container into a bin">
+<figcaption><span>Stacking</span><span>Sweeping</span><span>Throwing away</span></figcaption>
+</figure>
+<section>
+<h2>Does a robot learn the motion or the goal?</h2>
+<p>When I ask a robot to clean a table, I leave a lot unsaid. A bottle belongs in the bin. A wrapper can be swept aside. A long, flat object might be just the tool for the job. How does the robot decide what to pick up, what to use and what to leave alone?</p>
+<p>Working with Luca Macesanu at NYU AI4CE, I designed three tasks around that question. Throwing away a bottle shares a <strong>motion</strong> with stacking a cube and a <strong>goal</strong> with sweeping. That makes it possible to ask which kind of similarity helps a robot learn another task.</p>
+</section>
+<section>
+<h2>Teaching the arm by example</h2>
+<p>I calibrated two SO-101 arms so that the arm on the LeKiwi robot follows the movements I make with a second arm. As I demonstrate a task, my recording software saves camera views, joint positions, commands and the task instruction at a target rate of 30 frames per second.</p>
+<p>I use these recordings to fine-tune π₀.₅, a vision-language-action model that turns camera images and written instructions into robot movements. I trained an initial stacking checkpoint with openpi on NYU’s Torch cluster. The videos show human-guided demonstrations. I haven’t yet evaluated the trained policy on the physical robot.</p>
+</section>
+<section>
+<h2>Stacking a cube</h2>
+<p>Pick up the yellow cube and place it on the blue cylinder. The small landing surface makes it easy to see how precisely the arm can grasp, position and release an object. This is my baseline for the same pick-and-place motion used in disposal.</p>
+<div class="pair">
+<figure><video autoplay muted loop playsinline controls width="540" height="960" src="stacking.mp4" aria-label="Stacking a cube — Data collection"></video><figcaption>Data collection</figcaption></figure>
+<figure><video autoplay muted loop playsinline controls width="540" height="960" src="stacking_single.mp4" aria-label="Stacking a cube — Single demonstration"></video><figcaption>Single demonstration</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Choosing a tool to sweep</h2>
+<p>Move tissues and wrappers to the right side of the table. The single-tool recordings show how to use objects of different lengths and thicknesses. The question is whether the robot can infer which tool will move the most litter when it has a choice.</p>
+<div class="pair">
+<figure><video autoplay muted loop playsinline controls width="540" height="960" src="sweeping.mp4" aria-label="Choosing a tool to sweep — Data collection"></video><figcaption>Data collection</figcaption></figure>
+<figure><video autoplay muted loop playsinline controls width="540" height="960" src="sweeping_single.mp4" aria-label="Choosing a tool to sweep — Single demonstration"></video><figcaption>Single demonstration</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Throwing away selected objects</h2>
+<p>Pick up tall items such as cans and bottles and drop them into the bin on the right. The arm has to leave unrelated objects in place and recognize when the last piece of trash is gone. That decision distinguishes this task from simply repeating a grasp.</p>
+<div class="pair">
+<figure><video autoplay muted loop playsinline controls width="540" height="960" src="throwing.mp4" aria-label="Throwing away selected objects — Data collection"></video><figcaption>Data collection</figcaption></figure>
+<figure><video autoplay muted loop playsinline controls width="540" height="960" src="throwing_single.mp4" aria-label="Throwing away selected objects — Single demonstration"></video><figcaption>Single demonstration</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>265 demonstrations at 5MTC</h2>
+<p>I collected all three datasets in the same workspace. Each count represents one recorded episode, even when the arm picks up several objects.</p>
+<table>
+<thead><tr><th scope="col">Task</th><th scope="col">Demos</th><th scope="col">What the examples teach</th></tr></thead>
+<tbody>
+<tr><th scope="row">Stacking</th><td>100</td><td>Place a specific object on a small target.</td></tr>
+<tr><th scope="row">Sweeping</th><td>125</td><td>Use a tool’s shape to move light debris.</td></tr>
+<tr><th scope="row">Throwing</th><td>40</td><td>Remove only the objects that belong in the bin.</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td>265</td><td>5MTC only</td></tr></tfoot>
+</table>
+<h3>What can transfer between tasks?</h3>
+<p>Does practicing the precise grasp in stacking help with disposal more than practicing cleanup in sweeping? Comparing those task pairs at equal demonstration counts helps separate the effect of shared motion from shared purpose. I use the same demonstrations for LoRA and full fine-tuning so the training method can be compared on the same examples.</p>
+<p>For tool choice, a useful test is to change the color of a familiar tool or introduce a new shape. Does the robot still pick the tool best suited to the job?</p>
+<p>Next, I plan to collect 150 demonstrations per task at CREO (370 Jay) to test whether skills learned at 5MTC carry over when the lighting and background change.</p>
+</section>
+</main>
+</body>
 </html>

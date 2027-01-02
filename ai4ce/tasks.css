@@ -1,0 +1,18 @@
+.ai4ce {background:#f5faf3;color:#1a342a}
+.ai4ce section:nth-of-type(odd) {background:#e4f0e2}
+.ai4ce .back {background:#e4f0e2;border-color:#9dbcaa;color:#194b37}
+.ai4ce .back:hover,.ai4ce .back:focus-visible {background:#20563e;color:white}
+.ai4ce header p,.ai4ce figcaption {color:#275b42}
+.ai4ce h1 {max-width:940px}
+.ai4ce .hero {max-width:900px}
+.hero figcaption {display:grid;grid-template-columns:repeat(3,1fr);font-size:clamp(13px,2vw,18px)}
+.ai4ce .pair {max-width:740px;grid-template-columns:repeat(2,minmax(0,1fr))}
+table {width:100%;max-width:740px;border-collapse:collapse;margin-block:32px;text-align:left}
+th,td {padding:14px 12px;border-bottom:1px solid #b8cdbc}
+thead,tfoot {background:#d3e8d5}
+td:nth-child(2),th:nth-child(2) {text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+ .ai4ce .pair {gap:10px}
+ .ai4ce figcaption,table {font-size:14px}
+ th,td {padding:10px 5px}
+}
