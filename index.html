@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="clover.svg">
 <title>Yiyang (Maxwell) Guo | Robotics &amp; Perception</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <header><a href="#about">Maxwell Guo</a>
 <nav><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a></nav>
 <select id="palette" aria-label="Homepage color palette">
@@ -41,8 +41,8 @@ palette.addEventListener('change', () => {
 <section id="research">
 <h2>Research &amp; projects</h2>
 <article>
-<h3>Vision-language-action policies for mobile manipulation <span>· NYU AI4CE Lab</span></h3>
-<div class="project-links"><a href="ai4ce/">Project page ↗</a><a href="https://github.com/yiyang-maxwell-guo/cleaner_project" target="_blank" rel="noopener">GitHub ↗</a></div>
+<h3 id="ai4ce-title">Vision-language-action policies for mobile manipulation <span>· NYU AI4CE Lab</span></h3>
+<div class="project-links"><a href="ai4ce/" aria-describedby="ai4ce-title">Project page ↗</a><a href="https://github.com/yiyang-maxwell-guo/cleaner_project" target="_blank" rel="noopener">GitHub ↗</a></div>
 <time>Dec 2026 – Present</time>
 I collected 265 demonstrations on a LeKiwi robot to study whether a policy learns more from tasks that share a motion or a goal. I fine-tuned an initial π₀.₅ stacking policy on NYU’s Torch cluster.
 <div class="clips">
@@ -52,8 +52,8 @@ I collected 265 demonstrations on a LeKiwi robot to study whether a policy learn
 </div>
 </article>
 <article>
-<h3>Autonomous buzzwire traversal <span>· NYU ARC Robotics · Team Ultraviolet</span></h3>
-<div class="project-links"><a href="arc-robotics/">Project page ↗</a><a href="https://github.com/yiyang-maxwell-guo/6dof-mobile-arm-sim" target="_blank" rel="noopener">GitHub ↗</a><a href="https://drive.google.com/file/d/1xExGW_aq2e4bAMFSCVljO2rqIN1QzGK_/view?usp=sharing">Demo video ↗</a></div>
+<h3 id="arc-robotics-title">Autonomous buzzwire traversal <span>· NYU ARC Robotics · Team Ultraviolet</span></h3>
+<div class="project-links"><a href="arc-robotics/" aria-describedby="arc-robotics-title">Project page ↗</a><a href="https://github.com/yiyang-maxwell-guo/6dof-mobile-arm-sim" target="_blank" rel="noopener">GitHub ↗</a><a href="https://drive.google.com/file/d/1xExGW_aq2e4bAMFSCVljO2rqIN1QzGK_/view?usp=sharing">Demo video ↗</a></div>
 <time>Jan 2026 – Present</time>
 <p class="credit">Team faculty advisor: Chris DiMauro</p>
 I built a ROS 2 and MoveIt 2 pipeline that guides a ring along a twisted wire without touching it. The arm completed <b>14 of 15 trials in simulation</b>. I’m now testing it on a physical SO-101.
@@ -64,8 +64,8 @@ I built a ROS 2 and MoveIt 2 pipeline that guides a ring along a twisted wire wi
 </div>
 </article>
 <article>
-<h3>Wireless propagation and 3D ray tracing <span>· NYU WIRELESS</span></h3>
-<div class="project-links"><a href="nyu-wireless/">Project page ↗</a><a href="https://github.com/NVlabs/sionna-rt" target="_blank" rel="noopener">Sionna RT on GitHub ↗</a></div>
+<h3 id="nyu-wireless-title">Wireless propagation and 3D ray tracing <span>· NYU WIRELESS</span></h3>
+<div class="project-links"><a href="nyu-wireless/" aria-describedby="nyu-wireless-title">Project page ↗</a><a href="https://github.com/NVlabs/sionna-rt" target="_blank" rel="noopener">Sionna RT on GitHub ↗</a></div>
 <time>Mar 2026 – Present</time>
 <p class="credit">Research advisor: Prof. Theodore S. Rappaport</p>
 I developed a method to distinguish overlapping radio paths and compared its estimates with measurements and NVIDIA Sionna RT simulations across 152 location–frequency pairs.

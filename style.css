@@ -53,6 +53,7 @@ h1,h2,h3 {color:var(--heading);line-height:1.22}
 h1 {font-size:clamp(30px,4vw,42px);letter-spacing:-1.5px;margin:0 0 6px}
 h2 {font-size:28px;letter-spacing:-.7px;border-bottom:1px solid #dbd9dd;padding-bottom:12px}
 h3 {font-size:20px;margin:26px 0 8px}
+#research article {position:relative;isolation:isolate}
 #research article + article {border-top:1px solid #cccacf;margin-top:32px;padding-top:32px}
 #research h3 {color:black;font-size:clamp(25px,3vw,32px);line-height:1.3;margin:0 0 6px}
 #research h3 span {font-weight:400;color:inherit}
@@ -80,6 +81,8 @@ img {margin-bottom:16px}
 .papers li {display:flex;gap:12px;margin:18px 0}
 .project-links {display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0 12px}
 .project-links a {text-decoration:underline;text-underline-offset:4px}
+.project-links a:first-child::after {content:"";position:absolute;inset:0;z-index:1}
+.project-links a:not(:first-child) {position:relative;z-index:2}
 .gallery,.clips {display:grid;gap:14px;margin:20px auto 0;max-width:800px}
 .gallery {grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))}
 .clips {grid-template-columns:repeat(3,minmax(0,1fr))}
