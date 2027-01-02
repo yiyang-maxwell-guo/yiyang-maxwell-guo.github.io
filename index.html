@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="clover.svg">
 <title>Yiyang (Maxwell) Guo | Robotics &amp; Perception</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <header><a href="#about">Maxwell Guo</a>
 <nav><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a></nav></header>
 <main>
@@ -24,31 +24,38 @@
 <section id="research">
 <h2>Research &amp; projects</h2>
 <article>
-<h3><a href="arc-robotics/">Autonomous buzzwire traversal</a> <span>· NYU ARC Robotics · Team Ultraviolet</span></h3>
+<h3>Vision-language-action policies for mobile manipulation <span>· NYU AI4CE Lab</span></h3>
+<div class="project-links"><a href="ai4ce/">Project page ↗</a><a href="https://github.com/yiyang-maxwell-guo/cleaner_project" target="_blank" rel="noopener">GitHub ↗</a></div>
+<time>Dec 2026 – Present</time>
+I collected 265 demonstrations on a LeKiwi robot to study whether a policy learns more from tasks that share a motion or a goal. I fine-tuned an initial π₀.₅ stacking policy on NYU’s Torch cluster.
+<div class="clips">
+<figure><video autoplay muted loop playsinline src="ai4ce/stacking_single.mp4" aria-label="Stacking"></video><figcaption>Stacking</figcaption></figure>
+<figure><video autoplay muted loop playsinline src="ai4ce/sweeping_single.mp4" aria-label="Sweeping"></video><figcaption>Sweeping</figcaption></figure>
+<figure><video autoplay muted loop playsinline src="ai4ce/throwing_single.mp4" aria-label="Selective disposal"></video><figcaption>Selective disposal</figcaption></figure>
+</div>
+</article>
+<article>
+<h3>Autonomous buzzwire traversal <span>· NYU ARC Robotics · Team Ultraviolet</span></h3>
+<div class="project-links"><a href="arc-robotics/">Project page ↗</a><a href="https://github.com/yiyang-maxwell-guo/6dof-mobile-arm-sim" target="_blank" rel="noopener">GitHub ↗</a></div>
 <time>Jan 2026 – Present</time>
 <p class="credit">Team faculty advisor: Chris DiMauro</p>
 I built a ROS 2 and MoveIt 2 pipeline that guides a ring along a twisted wire without touching it. The arm completed <b>14 of 15 trials in simulation</b>. I’m now testing it on a physical SO-101.
 <p><a href="https://drive.google.com/file/d/1xExGW_aq2e4bAMFSCVljO2rqIN1QzGK_/view?usp=sharing">Demo video ↗</a></p>
-<figure class="traversal">
-<img src="traversal.gif" loading="lazy" alt="Simulated six-axis arm guiding a ring along the wire">
-<figcaption>Autonomous traversal in Gazebo</figcaption>
-</figure>
+<div class="clips">
+<figure><video autoplay muted loop playsinline src="arc-robotics/original.mp4" aria-label="Original wire"></video><figcaption>Original wire</figcaption></figure>
+<figure><video autoplay muted loop playsinline src="arc-robotics/complex.mp4" aria-label="Multiple bends"></video><figcaption>Multiple bends</figcaption></figure>
+<figure><video autoplay muted loop playsinline src="arc-robotics/nonplanar.mp4" aria-label="3D bends"></video><figcaption>3D bends</figcaption></figure>
+</div>
 </article>
 <article>
-<h3><a href="ai4ce/">Vision-language-action policies for mobile manipulation</a> <span>· NYU AI4CE Lab</span></h3>
-<time>Dec 2026 – Present</time>
-I collected 265 demonstrations on a LeKiwi robot to study whether a policy learns more from tasks that share a motion or a goal. I fine-tuned an initial π₀.₅ stacking policy on NYU’s Torch cluster.
-<p><a href="ai4ce/">Watch the three tasks ↗</a></p>
-
-</article>
-<article>
-<h3><a href="nyu-wireless/">Wireless propagation and 3D ray tracing</a> <span>· NYU WIRELESS</span></h3>
+<h3>Wireless propagation and 3D ray tracing <span>· NYU WIRELESS</span></h3>
+<div class="project-links"><a href="nyu-wireless/">Project page ↗</a><a href="https://github.com/NVlabs/sionna-rt" target="_blank" rel="noopener">Sionna RT on GitHub ↗</a></div>
 <time>Mar 2026 – Present</time>
 <p class="credit">Research advisor: Prof. Theodore S. Rappaport</p>
 I developed a method to distinguish overlapping radio paths and compared its estimates with measurements and NVIDIA Sionna RT simulations across 152 location–frequency pairs.
 <div class="gallery">
-<figure><img src="delay.jpg" alt="Two measured power-delay profiles"><figcaption>Signal power by arrival time</figcaption></figure>
-<figure><img src="paths.jpg" alt="Annotated ray paths and comparison table"><figcaption>Ray-tracing validation</figcaption></figure>
+<figure><img src="nyu-wireless/pattern.png" loading="lazy" alt="Measured 3D antenna gain pattern"><figcaption>Antenna gain at 3.7 GHz</figcaption></figure>
+<figure><img src="nyu-wireless/denoised.png" loading="lazy" alt="Filtered signal power versus arrival delay"><figcaption>Denoised power-delay profile</figcaption></figure>
 </div>
 </article>
 </section>
