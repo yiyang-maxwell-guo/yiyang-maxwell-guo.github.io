@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="../clover.svg">
-<title>Intention-aware autonomy | NYU AI4CE | Yiyang (Maxwell) Guo</title>
+<title>Intention-aware autonomy | NYU AI4CE</title>
 <meta name="theme-color" content="#f5faf3">
 <link rel="stylesheet" href="../project.css">
-<link rel="stylesheet" href="tasks.css">
+<link rel="stylesheet" href="tasks.css?v=2">
 </head>
 <body class="ai4ce">
 <header>
-<a class="back" href="../#research"><span aria-hidden="true">←</span> Yiyang (Maxwell) Guo</a>
+<a class="back" href="../#research"><span aria-hidden="true">←</span> Back to research</a>
 <h1>Can a robot learn what I mean by “clean up”?</h1>
 <p>Intention-aware autonomy · NYU AI4CE</p>
 </header>
@@ -23,11 +23,12 @@
 <section>
 <h2>Does a robot learn the motion or the goal?</h2>
 <p>When I ask a robot to clean a table, I leave a lot unsaid. A bottle belongs in the bin. A wrapper can be swept aside. A long, flat object might be just the tool for the job. How does the robot decide what to pick up, what to use and what to leave alone?</p>
-<p>Working with Luca Macesanu at NYU AI4CE, I designed three tasks around that question. Throwing away a bottle shares a <strong>motion</strong> with stacking a cube and a <strong>goal</strong> with sweeping. That makes it possible to ask which kind of similarity helps a robot learn another task.</p>
+<p>I designed three tasks around that question. Throwing away a bottle shares a <strong>motion</strong> with stacking a cube and a <strong>goal</strong> with sweeping. That makes it possible to ask which kind of similarity helps a robot learn another task.</p>
 </section>
 <section>
 <h2>Teaching the arm by example</h2>
-<p>I calibrated two SO-101 arms so that the arm on the LeKiwi robot follows the movements I make with a second arm. As I demonstrate a task, my recording software saves camera views, joint positions, commands and the task instruction at a target rate of 30 frames per second.</p>
+<figure class="setup"><img src="setup.jpg" loading="lazy" alt="Robot arm and camera above the tabletop workspace"><figcaption>I guide one arm by hand. The arm on the mobile base follows my movements.</figcaption></figure>
+<p>I calibrated both SO-101 arms so the LeKiwi can mirror my movements. As I demonstrate a task, my recording software saves camera views, joint positions, commands and the task instruction at a target rate of 30 frames per second.</p>
 <p>I use these recordings to fine-tune π₀.₅, a vision-language-action model that turns camera images and written instructions into robot movements. I trained an initial stacking checkpoint with openpi on NYU’s Torch cluster. The videos show human-guided demonstrations. I haven’t yet evaluated the trained policy on the physical robot.</p>
 </section>
 <section>
@@ -40,6 +41,7 @@
 </section>
 <section>
 <h2>Choosing a tool to sweep</h2>
+<figure class="setup"><img src="tools.jpg" loading="lazy" alt="Three cardboard tools arranged from shortest to longest"><figcaption>Three sweeping tools, from left to right: short and thick, medium and thin, and long and flat.</figcaption></figure>
 <p>Move tissues and wrappers to the right side of the table. The single-tool recordings show how to use objects of different lengths and thicknesses. The question is whether the robot can infer which tool will move the most litter when it has a choice.</p>
 <div class="pair">
 <figure><video autoplay muted loop playsinline controls width="540" height="960" src="sweeping.mp4" aria-label="Choosing a tool to sweep — Data collection"></video><figcaption>Data collection</figcaption></figure>
@@ -66,10 +68,18 @@
 </tbody>
 <tfoot><tr><th scope="row">Total</th><td>265</td><td>5MTC only</td></tr></tfoot>
 </table>
-<h3>What can transfer between tasks?</h3>
-<p>Does practicing the precise grasp in stacking help with disposal more than practicing cleanup in sweeping? Comparing those task pairs at equal demonstration counts helps separate the effect of shared motion from shared purpose. I use the same demonstrations for LoRA and full fine-tuning so the training method can be compared on the same examples.</p>
-<p>For tool choice, a useful test is to change the color of a familiar tool or introduce a new shape. Does the robot still pick the tool best suited to the job?</p>
-<p>Next, I plan to collect 150 demonstrations per task at CREO (370 Jay) to test whether skills learned at 5MTC carry over when the lighting and background change.</p>
+</section>
+<section>
+<h2>What can transfer between tasks?</h2>
+<p>Which practice helps the robot throw away a bottle: stacking a cube or sweeping the table?</p>
+<dl class="transfer">
+<dt>Shared motion</dt><dd>Stacking and disposal both require a grasp, lift and release.</dd>
+<dt>Shared goal</dt><dd>Sweeping and disposal both clear the table using different movements.</dd>
+<dt>Tool choice</dt><dd>Would the robot still choose the best tool if its color changed?</dd>
+<dt>New workspace</dt><dd>Can the same skills carry over to different lighting and backgrounds?</dd>
+</dl>
+<p>I use the same demonstrations for LoRA and full fine-tuning to compare training methods fairly.</p>
+<p>Next, I plan to collect 150 demonstrations per task at CREO (370 Jay).</p>
 </section>
 </main>
 </body>

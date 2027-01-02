@@ -16,3 +16,12 @@ td:nth-child(2),th:nth-child(2) {text-align:center;font-variant-numeric:tabular-
  .ai4ce figcaption,table {font-size:14px}
  th,td {padding:10px 5px}
 }
+.ai4ce .setup {max-width:620px;margin:24px auto}
+.transfer {display:grid;grid-template-columns:auto 1fr;max-width:740px;margin:24px auto}
+.transfer dt,.transfer dd {margin:0;padding:14px 0;border-top:1px solid #b8cdbc}
+.transfer dt {color:#275b42;font-weight:600;padding-right:24px}
+@media(max-width:600px){
+ .transfer {grid-template-columns:1fr}
+ .transfer dt {padding-bottom:4px}
+ .transfer dd {border:0;padding-top:0}
+}
