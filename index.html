@@ -4,26 +4,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="clover.svg">
 <title>Yiyang (Maxwell) Guo | Robotics &amp; Perception</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <header><a href="#about">Maxwell Guo</a>
 <nav><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a></nav>
-<select id="palette" aria-label="Homepage color palette">
-<option value="plum">Plum &amp; Gold</option>
-<option value="lilac">Lilac &amp; Lemon</option>
-<option value="graphite">Graphite &amp; Gold</option>
-</select>
 </header>
-<script>
-const palette = document.getElementById('palette');
-const key = 'homepagePalette';
-try {
-  const saved = localStorage.getItem(key);
-  if (Array.from(palette.options).some(option => option.value === saved)) palette.value = saved;
-} catch {}
-palette.addEventListener('change', () => {
-  try { localStorage.setItem(key, palette.value); } catch {}
-});
-</script>
 <main>
 <section id="about">
 <img class="portrait" src="headshot.jpg" alt="Maxwell Guo" width="952" height="1430">

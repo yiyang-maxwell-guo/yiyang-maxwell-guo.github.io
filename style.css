@@ -1,22 +1,9 @@
 * {box-sizing:border-box}
 body {
- --shade:#f4f2f6;
+ --shade:#f4f4f4;
  --accent:#683593;
- --gold:#eac168;
- --heading:#171419;
- margin:auto;padding:0 5% 60px;max-width:1060px;font:17px/1.58 system-ui;color:#333137
-}
-body:has(#palette [value="lilac"]:checked) {
- --shade:#f2edfb;
- --accent:#6934bd;
- --gold:#ffe066;
- --heading:#362052
-}
-body:has(#palette [value="graphite"]:checked) {
- --shade:#f1f1f1;
- --accent:#593a7d;
- --gold:#d7ad4e;
- --heading:#111
+ --heading:#171717;
+ margin:auto;padding:0 5% 60px;max-width:1060px;font:17px/1.58 system-ui;color:#333333
 }
 header,nav,.links {display:flex;align-items:center;gap:26px}
 header {
@@ -26,12 +13,11 @@ header {
 header a {color:white;font-weight:600}
 header>a {font-size:21px;letter-spacing:-.7px}
 nav {font-size:15px}
-#palette {background:#202020;border:1px solid var(--gold);border-radius:6px;color:white;padding:7px;font:inherit;font-size:14px;cursor:pointer}
 nav a:hover,body:not(:has(section:target)) nav a:first-child,
 body:has(#about:target) nav a[href="#about"],
 body:has(#research:target) nav a[href="#research"],
 body:has(#publications:target) nav a[href="#publications"],
-body:has(#experience:target) nav a[href="#experience"] {text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:7px}
+body:has(#experience:target) nav a[href="#experience"] {color:#d4b6ff;text-decoration:underline;text-decoration-color:#ba91fa;text-decoration-thickness:3px;text-underline-offset:7px}
 main a,strong {color:var(--accent)}
 a {text-decoration:none}
 a:hover {text-decoration:underline}
@@ -51,10 +37,10 @@ main {padding-top:1px}
 .portrait {display:block;height:auto;border-radius:16px}
 h1,h2,h3 {color:var(--heading);line-height:1.22}
 h1 {font-size:clamp(30px,4vw,42px);letter-spacing:-1.5px;margin:0 0 6px}
-h2 {font-size:28px;letter-spacing:-.7px;border-bottom:1px solid #dbd9dd;padding-bottom:12px}
+h2 {font-size:28px;letter-spacing:-.7px;border-bottom:1px solid #dadada;padding-bottom:12px}
 h3 {font-size:20px;margin:26px 0 8px}
 #research article {position:relative;isolation:isolate}
-#research article + article {border-top:1px solid #cccacf;margin-top:32px;padding-top:32px}
+#research article + article {border-top:1px solid #cccccc;margin-top:32px;padding-top:32px}
 #research h3 {color:black;font-size:clamp(25px,3vw,32px);line-height:1.3;margin:0 0 6px}
 #research h3 span {font-weight:400;color:inherit}
 #research time {display:block;float:none;font-size:1rem}
@@ -63,12 +49,10 @@ h3 {font-size:20px;margin:26px 0 8px}
 img {width:100%;border-radius:7px}
 .links {flex-wrap:wrap;gap:10px 23px;font-weight:600;font-size:16px}
 .links a:after {content:" ↗";font-size:13px}
-time,small {color:#59565d;font-size:15px}
+time,small {color:#595959;font-size:15px}
 time {float:right}
 @media(max-width:880px){
-header {display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0}
-nav {grid-column:1/-1;grid-row:2}
-#palette {font-size:13px;max-width:42vw}
+header {flex-direction:column;gap:10px;padding:12px 0}
 section {scroll-margin-top:120px}
 nav {width:100%;justify-content:space-between;font-size:14px;gap:4px}
 #about {display:block}
@@ -86,11 +70,11 @@ img {margin-bottom:16px}
 .gallery,.clips {display:grid;gap:14px;margin:20px auto 0;max-width:800px}
 .gallery {grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))}
 .clips {grid-template-columns:repeat(3,minmax(0,1fr))}
-figure {margin:0;text-align:center;color:#555259;font-size:14px}
+figure {margin:0;text-align:center;color:#555555;font-size:14px}
 .gallery img,.clips video {display:block;width:100%;margin:0 0 7px;border-radius:8px}
 .gallery img {height:260px;object-fit:contain}
 @media(max-width:540px){
  .clips {gap:6px;font-size:12px}
  .gallery img {height:auto}
 }
-.credit {color:#555259}
+.credit {color:#555555}
